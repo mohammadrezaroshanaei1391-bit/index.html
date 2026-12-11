@@ -55,7 +55,12 @@
     .box h3 { margin-bottom: 1rem; border-bottom: 2px solid var(--cream); padding-bottom: .5rem; }
     .form-group { margin-bottom: 1rem; }
     .form-group label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: .35rem; }
-    .form-group input, .form-group textarea { width: 100%; padding: .7rem; border: 2px solid #e0d6cf; border-radius: 8px; font-family: inherit; }
+    .form-group input[type="text"], .form-group input[type="number"], .form-group textarea { width: 100%; padding: .7rem; border: 2px solid #e0d6cf; border-radius: 8px; font-family: inherit; }
+    
+    /* استایل اینپوت عکس */
+    .form-group input[type="file"] { width: 100%; padding: .5rem; border: 2px dashed #c8a96a; border-radius: 8px; font-family: inherit; cursor: pointer; background: #fff8e1; }
+    #imagePreview { display: none; width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 1px solid #ddd; }
+
     .btn { padding: .75rem 1.2rem; border: none; border-radius: 8px; font-family: inherit; font-weight: 700; cursor: pointer; }
     .btn-primary { background: var(--wood-dark); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; padding: .4rem .7rem; font-size: .8rem; }
@@ -65,7 +70,7 @@
     .prod-item h4 { font-size: .95rem; }
     .prod-item small { font-size: .8rem; color: #7a6a63; }
     
-    /* --- استایل لاگین --- */
+    /* استایل لاگین */
     #loginModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
     .login-box { background: white; padding: 2rem; border-radius: 16px; text-align: center; width: 90%; max-width: 350px; }
     .login-box input { width: 100%; padding: .8rem; margin: .5rem 0 1rem; border: 2px solid #ddd; border-radius: 8px; text-align: center; }
@@ -124,7 +129,14 @@
         <div class="form-group"><label>نام</label><input type="text" id="fName"></div>
         <div class="form-group"><label>قیمت</label><input type="number" id="fPrice"></div>
         <div class="form-group"><label>موجودی</label><input type="number" id="fStock"></div>
-        <div class="form-group"><label>لینک عکس</label><input type="text" id="fImage"></div>
+        
+        <!-- بخش آپلود عکس -->
+        <div class="form-group">
+          <label>انتخاب عکس از سیستم</label>
+          <input type="file" id="fImageFile" accept="image/*" onchange="previewImage(event)">
+          <img id="imagePreview" alt="پیش‌نمایش">
+        </div>
+
         <div class="form-group"><label>توضیحات</label><textarea id="fDesc"></textarea></div>
         <button class="btn btn-primary" onclick="saveProduct()" style="width:100%;">ذخیره محصول</button>
       </div>
@@ -139,7 +151,7 @@
       <h3>تنظیمات ذخیره‌سازی</h3>
       <div class="form-group"><label>توکن گیت‌هاب</label><input type="password" id="ghToken"></div>
       <div class="form-group"><label>نام کاربری</label><input type="text" id="ghUser" value="mohammadrezaroshanaraei1391-bit"></div>
-      <div class="form-group"><label>نام ریپو</label><input type="text" id="ghRepo" value="wood-shop"></div>
+      <div class="form-group"><label>نام ریپو</label><input type="text" id="ghRepo" value="index.html"></div>
       <button class="btn btn-primary" onclick="saveSettings()">ذخیره تنظیمات</button>
     </div>
   </div>
@@ -147,8 +159,9 @@
   <script>
     const ADMIN_PASSWORD = 'wood123';
     let products = [];
+    let currentBase64Image = ""; // متغیری برای ذخیره عکس تبدیل شده
 
-    // لود محصولات از فایل دیتا (اگر وجود نداشت، لیست خالی می‌شود)
+    // لود محصولات
     async function loadProducts() {
       try {
         const res = await fetch('data/products.json?t=' + Date.now());
@@ -196,6 +209,21 @@
       `).join('');
     }
 
+    // تبدیل عکس به Base64 و پیش‌نمایش
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentBase64Image = e.target.result; // کد Base64 عکس
+        const preview = document.getElementById('imagePreview');
+        preview.src = currentBase64Image;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
     // مدیریت لاگین
     function showAdminLogin() { document.getElementById('loginModal').style.display = 'flex'; }
     function hideAdminLogin() { document.getElementById('loginModal').style.display = 'none'; document.getElementById('passInput').value=''; document.getElementById('loginErr').textContent=''; }
@@ -215,23 +243,28 @@
       const name = document.getElementById('fName').value;
       const price = parseInt(document.getElementById('fPrice').value);
       const stock = parseInt(document.getElementById('fStock').value) || 0;
-      const image = document.getElementById('fImage').value;
       const desc = document.getElementById('fDesc').value;
       
       if(!name || isNaN(price)) { alert('نام و قیمت الزامی است'); return; }
+      if(!currentBase64Image) { alert('لطفا یک عکس انتخاب کنید'); return; }
       
       const newId = products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
-      products.push({ id: newId, name, price, stock, image, description: desc });
+      
+      // ذخیره محصول با عکس Base64
+      products.push({ id: newId, name, price, stock, image: currentBase64Image, description: desc });
       
       renderSite();
       renderAdminList();
       await pushToGitHub();
       
+      // پاک کردن فرم
       document.getElementById('fName').value='';
       document.getElementById('fPrice').value='';
       document.getElementById('fStock').value='';
-      document.getElementById('fImage').value='';
       document.getElementById('fDesc').value='';
+      document.getElementById('fImageFile').value='';
+      document.getElementById('imagePreview').style.display='none';
+      currentBase64Image = "";
     }
 
     async function deleteProduct(id) {
