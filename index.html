@@ -56,7 +56,12 @@
   <section class="products-section">
     <div class="grid" id="productGrid"></div>
   </section>
-  <footer><p>🪵 چوب‌سرا</p></footer>
+  
+  <!-- فوتر با شماره تماس جدید -->
+  <footer>
+    <p>🪵 چوب‌سرا</p>
+    <p style="margin-top:10px; opacity:0.8;">تماس: 09945689329</p>
+  </footer>
 
   <div id="loginModal">
     <div class="login-box">
@@ -80,7 +85,7 @@
         <div class="form-group"><label>قیمت</label><input type="number" id="fPrice"></div>
         <div class="form-group"><label>موجودی</label><input type="number" id="fStock"></div>
         <div class="form-group">
-          <label>عکس محصول (توصیه: عکس‌های زیر ۱ مگابایت)</label>
+          <label>عکس محصول</label>
           <input type="file" id="fImageFile" accept="image/*" onchange="previewImage(event)">
           <img id="imagePreview">
         </div>
@@ -141,7 +146,7 @@
       `).join('');
     }
 
-    // این تابع عکس رو می‌گیره و اون رو فشرده (Resize) می‌کنه تا حجمش کم بشه
+    // فشرده‌سازی هوشمند عکس
     function previewImage(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -150,9 +155,8 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // ساخت یک بوم (Canvas) برای تغییر سایز عکس
           const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 600; // حداکثر عرض عکس
+          const MAX_WIDTH = 600; 
           const scale = MAX_WIDTH / img.width;
           canvas.width = MAX_WIDTH;
           canvas.height = img.height * scale;
@@ -160,8 +164,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           
-          // تبدیل عکس فشرده شده به کد Base64
-          currentBase64Image = canvas.toDataURL('image/jpeg', 0.7); // کیفیت 70%
+          currentBase64Image = canvas.toDataURL('image/jpeg', 0.7);
           
           const preview = document.getElementById('imagePreview');
           preview.src = currentBase64Image;
