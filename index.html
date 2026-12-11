@@ -7,238 +7,182 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --wood-dark: #3e2723;
-      --wood: #6d4c41;
-      --cream: #faf6f0;
-      --gold: #c8a96a;
-      --danger: #c62828;
-      --success: #2e7d32;
+      --wood-dark: #3e2723; --wood: #6d4c41; --cream: #faf6f0;
+      --gold: #c8a96a; --danger: #c62828; --success: #2e7d32;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Vazirmatn', sans-serif;
-      background: var(--cream);
-      color: var(--wood-dark);
-      line-height: 1.7;
-    }
+    body { font-family: 'Vazirmatn', sans-serif; background: var(--cream); color: var(--wood-dark); line-height: 1.7; }
     
-    /* --- استایل‌های سایت --- */
     header { background: var(--wood-dark); color: var(--cream); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.8rem; font-weight: 900; color: var(--gold); display: flex; align-items: center; gap: .5rem; }
-    .logo span { color: var(--cream); font-weight: 400; font-size: 1rem; }
     nav a { color: var(--cream); text-decoration: none; margin: 0 1rem; cursor: pointer; }
-    nav a:hover { color: var(--gold); }
     .hero { background: linear-gradient(rgba(62,39,35,.7), rgba(62,39,35,.7)), url('https://images.unsplash.com/photo-1611486212557-88be5ff6f941?w=1600') center/cover; color: var(--cream); text-align: center; padding: 5rem 2rem; }
-    .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
     .products-section { max-width: 1200px; margin: 3rem auto; padding: 0 1.5rem; }
-    .section-title { text-align: center; font-size: 2rem; margin-bottom: 2rem; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
-    .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(62,39,35,.08); transition: transform .35s; display: flex; flex-direction: column; }
-    .card:hover { transform: translateY(-8px); }
+    .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(62,39,35,.08); }
     .card img { width: 100%; height: 220px; object-fit: cover; background: #eee; }
-    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
-    .card-body h3 { font-size: 1.15rem; margin-bottom: .5rem; }
-    .desc { font-size: .88rem; color: #7a6a63; flex: 1; margin-bottom: 1rem; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: .9rem; }
+    .card-body { padding: 1.2rem; }
     .price { font-weight: 900; color: var(--wood); }
-    .stock { font-size: .8rem; padding: .25rem .7rem; border-radius: 20px; background: #e8f5e9; color: var(--success); }
-    .stock.out { background: #ffebee; color: var(--danger); }
     footer { background: var(--wood-dark); color: var(--cream); text-align: center; padding: 2rem 1rem; margin-top: 4rem; }
     
-    /* --- استایل‌های پنل ادمین --- */
     #adminPanel { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 999; overflow-y: auto; padding: 1.5rem; }
-    .admin-header { display: flex; justify-content: space-between; align-items: center; background: var(--wood-dark); color: var(--cream); padding: 1rem 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
-    .admin-header h1 { font-size: 1.3rem; color: var(--gold); }
+    .admin-header { display: flex; justify-content: space-between; background: var(--wood-dark); color: var(--cream); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; }
     .panel-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
-    @media (max-width: 850px) { .panel-grid { grid-template-columns: 1fr; } }
-    .box { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(62,39,35,.08); }
-    .box h3 { margin-bottom: 1rem; border-bottom: 2px solid var(--cream); padding-bottom: .5rem; }
+    .box { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
     .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: .35rem; }
     .form-group input[type="text"], .form-group input[type="number"], .form-group textarea { width: 100%; padding: .7rem; border: 2px solid #e0d6cf; border-radius: 8px; font-family: inherit; }
-    
-    /* استایل اینپوت عکس */
-    .form-group input[type="file"] { width: 100%; padding: .5rem; border: 2px dashed #c8a96a; border-radius: 8px; font-family: inherit; cursor: pointer; background: #fff8e1; }
-    #imagePreview { display: none; width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-top: 10px; border: 1px solid #ddd; }
-
-    .btn { padding: .75rem 1.2rem; border: none; border-radius: 8px; font-family: inherit; font-weight: 700; cursor: pointer; }
-    .btn-primary { background: var(--wood-dark); color: #fff; }
+    .form-group input[type="file"] { width: 100%; padding: .5rem; border: 2px dashed #c8a96a; border-radius: 8px; background: #fff8e1; }
+    #imagePreview { display: none; width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+    .btn { padding: .75rem 1.2rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--wood-dark); color: #fff; width: 100%; }
     .btn-danger { background: var(--danger); color: #fff; padding: .4rem .7rem; font-size: .8rem; }
     .prod-item { display: flex; align-items: center; gap: .8rem; padding: .7rem; border: 1px solid #eee; border-radius: 10px; background: var(--cream); margin-bottom: .7rem; }
     .prod-item img { width: 55px; height: 55px; object-fit: cover; border-radius: 8px; }
     .prod-item .info { flex: 1; }
-    .prod-item h4 { font-size: .95rem; }
-    .prod-item small { font-size: .8rem; color: #7a6a63; }
     
-    /* استایل لاگین */
     #loginModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
     .login-box { background: white; padding: 2rem; border-radius: 16px; text-align: center; width: 90%; max-width: 350px; }
     .login-box input { width: 100%; padding: .8rem; margin: .5rem 0 1rem; border: 2px solid #ddd; border-radius: 8px; text-align: center; }
     .login-box button { width: 100%; padding: .8rem; background: var(--wood-dark); color: white; border: none; border-radius: 8px; cursor: pointer; }
-    .login-err { color: var(--danger); font-size: .9rem; }
   </style>
 </head>
 <body>
 
-  <!-- هدر و سایت -->
   <header>
-    <div class="logo">🪵 چوب‌سرا <span>| دست‌ساز</span></div>
-    <nav>
-      <a onclick="showAdminLogin()" style="cursor:pointer; font-size:0.9rem; opacity:0.7;">🔐 پنل مدیریت</a>
-    </nav>
+    <div class="logo">🪵 چوب‌سرا</div>
+    <nav><a onclick="showAdminLogin()">🔐 پنل مدیریت</a></nav>
   </header>
-
-  <section class="hero">
-    <h1>هنر چوب، در دستان شما</h1>
-    <p>محصولات چوبی دست‌ساز با کیفیت بالا</p>
-  </section>
-
+  <section class="hero"><h1>هنر چوب</h1></section>
   <section class="products-section">
-    <h2 class="section-title">محصولات ما</h2>
     <div class="grid" id="productGrid"></div>
   </section>
+  <footer><p>🪵 چوب‌سرا</p></footer>
 
-  <footer>
-    <p>🪵 چوب‌سرا — هنر چوب دست‌ساز</p>
-    <p style="opacity:.7; font-size:.9rem;">تماس: ۰۲۱-۱۲۳۴۵۶۷۸</p>
-  </footer>
-
-  <!-- مودال لاگین -->
   <div id="loginModal">
     <div class="login-box">
       <h3>ورود به مدیریت</h3>
       <input type="password" id="passInput" placeholder="رمز عبور">
       <button onclick="login()">ورود</button>
-      <div class="login-err" id="loginErr"></div>
-      <button onclick="hideAdminLogin()" style="background:transparent; color:gray; margin-top:10px; font-size:0.8rem;">بستن</button>
+      <div id="loginErr" style="color:red; font-size:0.9rem;"></div>
+      <button onclick="hideAdminLogin()" style="background:transparent; color:gray; margin-top:10px;">بستن</button>
     </div>
   </div>
 
-  <!-- پنل ادمین -->
   <div id="adminPanel">
     <div class="admin-header">
       <h1>پنل مدیریت</h1>
-      <div>
-        <button onclick="hideAdminPanel()" style="background:gray; color:white; border:none; padding:0.5rem 1rem; border-radius:8px; cursor:pointer;">بازگشت به سایت</button>
-      </div>
+      <button onclick="hideAdminPanel()" style="background:gray; color:white; border:none; padding:0.5rem 1rem; border-radius:8px; cursor:pointer;">بازگشت</button>
     </div>
-    
     <div class="panel-grid">
       <div class="box">
         <h3>افزودن محصول</h3>
         <div class="form-group"><label>نام</label><input type="text" id="fName"></div>
         <div class="form-group"><label>قیمت</label><input type="number" id="fPrice"></div>
         <div class="form-group"><label>موجودی</label><input type="number" id="fStock"></div>
-        
-        <!-- بخش آپلود عکس -->
         <div class="form-group">
-          <label>انتخاب عکس از سیستم</label>
+          <label>عکس محصول (توصیه: عکس‌های زیر ۱ مگابایت)</label>
           <input type="file" id="fImageFile" accept="image/*" onchange="previewImage(event)">
-          <img id="imagePreview" alt="پیش‌نمایش">
+          <img id="imagePreview">
         </div>
-
         <div class="form-group"><label>توضیحات</label><textarea id="fDesc"></textarea></div>
-        <button class="btn btn-primary" onclick="saveProduct()" style="width:100%;">ذخیره محصول</button>
+        <button class="btn btn-primary" onclick="saveProduct()">ذخیره محصول</button>
       </div>
-      
       <div class="box">
         <h3>لیست محصولات</h3>
         <div id="adminProductList"></div>
       </div>
     </div>
-    
     <div class="box" style="margin-top:1.5rem; max-width:1100px; margin-inline:auto;">
-      <h3>تنظیمات ذخیره‌سازی</h3>
+      <h3>تنظیمات</h3>
       <div class="form-group"><label>توکن گیت‌هاب</label><input type="password" id="ghToken"></div>
       <div class="form-group"><label>نام کاربری</label><input type="text" id="ghUser" value="mohammadrezaroshanaraei1391-bit"></div>
       <div class="form-group"><label>نام ریپو</label><input type="text" id="ghRepo" value="index.html"></div>
-      <button class="btn btn-primary" onclick="saveSettings()">ذخیره تنظیمات</button>
+      <button class="btn btn-primary" onclick="saveSettings()" style="width:auto;">ذخیره تنظیمات</button>
     </div>
   </div>
 
   <script>
     const ADMIN_PASSWORD = 'wood123';
     let products = [];
-    let currentBase64Image = ""; // متغیری برای ذخیره عکس تبدیل شده
+    let currentBase64Image = "";
 
-    // لود محصولات
     async function loadProducts() {
       try {
         const res = await fetch('data/products.json?t=' + Date.now());
         const data = await res.json();
         products = data.products || [];
-      } catch(e) { 
-        products = []; 
-      }
-      renderSite();
-      renderAdminList();
+      } catch(e) { products = []; }
+      renderSite(); renderAdminList();
     }
 
-    // نمایش در سایت
     function renderSite() {
       const grid = document.getElementById('productGrid');
-      if(!products.length) { grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color:gray;">هنوز محصولی اضافه نشده است.</p>'; return; }
+      if(!products.length) { grid.innerHTML = '<p>محصولی نیست.</p>'; return; }
       grid.innerHTML = products.map(p => `
         <div class="card">
-          <img src="${p.image || 'https://via.placeholder.com/300?text=No+Image'}" onerror="this.src='https://via.placeholder.com/300'">
+          <img src="${p.image || 'https://via.placeholder.com/300'}">
           <div class="card-body">
             <h3>${p.name}</h3>
-            <p class="desc">${p.description || ''}</p>
-            <div class="card-footer">
-              <span class="price">${Number(p.price).toLocaleString('fa-IR')} تومان</span>
-              <span class="stock ${p.stock>0?'':'out'}">${p.stock>0?'موجود':'ناموجود'}</span>
-            </div>
+            <p>${p.description || ''}</p>
+            <span class="price">${Number(p.price).toLocaleString('fa-IR')} تومان</span>
           </div>
         </div>
       `).join('');
     }
 
-    // نمایش در ادمین
     function renderAdminList() {
       const list = document.getElementById('adminProductList');
-      if(!products.length) { list.innerHTML = '<p>لیست خالی است.</p>'; return; }
       list.innerHTML = products.map(p => `
         <div class="prod-item">
           <img src="${p.image || 'https://via.placeholder.com/55'}">
-          <div class="info">
-            <h4>${p.name}</h4>
-            <small>${Number(p.price).toLocaleString('fa-IR')} تومان</small>
-          </div>
+          <div class="info"><h4>${p.name}</h4><small>${p.price} تومان</small></div>
           <button class="btn btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
         </div>
       `).join('');
     }
 
-    // تبدیل عکس به Base64 و پیش‌نمایش
+    // این تابع عکس رو می‌گیره و اون رو فشرده (Resize) می‌کنه تا حجمش کم بشه
     function previewImage(event) {
       const file = event.target.files[0];
       if (!file) return;
-
+      
       const reader = new FileReader();
       reader.onload = function(e) {
-        currentBase64Image = e.target.result; // کد Base64 عکس
-        const preview = document.getElementById('imagePreview');
-        preview.src = currentBase64Image;
-        preview.style.display = 'block';
+        const img = new Image();
+        img.onload = function() {
+          // ساخت یک بوم (Canvas) برای تغییر سایز عکس
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 600; // حداکثر عرض عکس
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+          
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          
+          // تبدیل عکس فشرده شده به کد Base64
+          currentBase64Image = canvas.toDataURL('image/jpeg', 0.7); // کیفیت 70%
+          
+          const preview = document.getElementById('imagePreview');
+          preview.src = currentBase64Image;
+          preview.style.display = 'block';
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    // مدیریت لاگین
     function showAdminLogin() { document.getElementById('loginModal').style.display = 'flex'; }
-    function hideAdminLogin() { document.getElementById('loginModal').style.display = 'none'; document.getElementById('passInput').value=''; document.getElementById('loginErr').textContent=''; }
+    function hideAdminLogin() { document.getElementById('loginModal').style.display = 'none'; }
     function login() {
       if(document.getElementById('passInput').value === ADMIN_PASSWORD) {
         hideAdminLogin();
         document.getElementById('adminPanel').style.display = 'block';
         loadSettings();
-      } else {
-        document.getElementById('loginErr').textContent = 'رمز اشتباه است!';
-      }
+      } else { document.getElementById('loginErr').textContent = 'رمز اشتباه است!'; }
     }
     function hideAdminPanel() { document.getElementById('adminPanel').style.display = 'none'; }
 
-    // ذخیره محصول
     async function saveProduct() {
       const name = document.getElementById('fName').value;
       const price = parseInt(document.getElementById('fPrice').value);
@@ -249,38 +193,26 @@
       if(!currentBase64Image) { alert('لطفا یک عکس انتخاب کنید'); return; }
       
       const newId = products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
-      
-      // ذخیره محصول با عکس Base64
       products.push({ id: newId, name, price, stock, image: currentBase64Image, description: desc });
       
-      renderSite();
-      renderAdminList();
+      renderSite(); renderAdminList();
       await pushToGitHub();
       
-      // پاک کردن فرم
-      document.getElementById('fName').value='';
-      document.getElementById('fPrice').value='';
-      document.getElementById('fStock').value='';
-      document.getElementById('fDesc').value='';
-      document.getElementById('fImageFile').value='';
-      document.getElementById('imagePreview').style.display='none';
+      document.getElementById('fName').value=''; document.getElementById('fPrice').value='';
+      document.getElementById('fStock').value=''; document.getElementById('fDesc').value='';
+      document.getElementById('fImageFile').value=''; document.getElementById('imagePreview').style.display='none';
       currentBase64Image = "";
     }
 
     async function deleteProduct(id) {
       if(!confirm('حذف شود؟')) return;
       products = products.filter(p => p.id !== id);
-      renderSite();
-      renderAdminList();
+      renderSite(); renderAdminList();
       await pushToGitHub();
     }
 
     function saveSettings() {
-      const cfg = {
-        token: document.getElementById('ghToken').value,
-        user: document.getElementById('ghUser').value,
-        repo: document.getElementById('ghRepo').value
-      };
+      const cfg = { token: document.getElementById('ghToken').value, user: document.getElementById('ghUser').value, repo: document.getElementById('ghRepo').value };
       localStorage.setItem('woodshop_gh', JSON.stringify(cfg));
       alert('تنظیمات ذخیره شد!');
     }
@@ -291,10 +223,9 @@
       if(cfg.repo) document.getElementById('ghRepo').value = cfg.repo;
     }
 
-    // --- آپلود به گیت‌هاب ---
     async function pushToGitHub() {
       const cfg = JSON.parse(localStorage.getItem('woodshop_gh') || '{}');
-      if(!cfg.token) { alert('ابتدا توکن را در تنظیمات وارد و ذخیره کنید'); return; }
+      if(!cfg.token) { alert('ابتدا توکن را در تنظیمات وارد کنید'); return; }
       
       const apiUrl = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/data/products.json`;
       const content = btoa(unescape(encodeURIComponent(JSON.stringify({ products }, null, 2))));
@@ -308,7 +239,7 @@
           method: 'PUT',
           headers: { 'Authorization': 'token ' + cfg.token, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            message: 'آپدیت محصولات از پنل',
+            message: 'آپدیت محصولات',
             content: content,
             ...(sha ? { sha: sha } : {})
           })
@@ -317,7 +248,8 @@
         if (res.ok) {
           alert('✅ محصولات با موفقیت در گیت‌هاب ذخیره شد!');
         } else {
-          alert('❌ خطا در ذخیره. توکن یا دسترسی‌ها را چک کنید.');
+          const err = await res.json();
+          alert('❌ خطا: ' + (err.message || 'مشکل در توکن یا دسترسی'));
         }
       } catch(e) { alert('❌ خطای شبکه.'); }
     }
